@@ -65,12 +65,12 @@
 
 
         //Cache
-        Dictionary<Type, AMNavigationPage> MenuPages = new Dictionary<Type, AMNavigationPage>();
+        Dictionary<Type, NavigationPage> MenuPages = new Dictionary<Type, NavigationPage>();
 
 
-        public AMNavigationPage SetDetail(Type pageType, params object[] parameters)
+        public NavigationPage SetDetail(Type pageType, params object[] parameters)
         {
-            AMNavigationPage ret = null;
+            NavigationPage ret = null;
 
             //add-create page to cache
             if (!MenuPages.ContainsKey(pageType))
@@ -78,7 +78,7 @@
                 //todo new create page
                 var obj = Activator.CreateInstance(pageType, parameters);
                 var page = (Page)obj;
-                var navi = new AMNavigationPage(page);
+                var navi = CreateNavigationPage(page);
 
                 MenuPages.Add(pageType, navi);
             }
@@ -109,7 +109,7 @@
         {
             get
             {
-                if (Detail is AMNavigationPage navi)
+                if (Detail is NavigationPage navi)
                 {
                     return navi.CurrentPage;
                 }
@@ -117,17 +117,22 @@
             }
         }
 
-        public AMNavigationPage SetDetail(Page page)
+        protected virtual NavigationPage CreateNavigationPage(Page content)
         {
-            AMNavigationPage ret = null;
+            return new NavigationPage(content);
+        }
+        
+        public NavigationPage SetDetail(Page page)
+        {
+            NavigationPage ret = null;
 
-            if (Detail is AMNavigationPage navi)
+            if (Detail is NavigationPage navi)
             {
                 if (navi.CurrentPage == page)
                     return navi; //nothing changed
             }
 
-            var newPage = new AMNavigationPage(page);
+            var newPage = CreateNavigationPage(page);
 
             var kill = Detail;
 
@@ -144,7 +149,7 @@
             return ret;
         }
 
-        protected virtual AMNavigationPage OnCreatingNavigationPage(AMNavigationPage newPage)
+        protected virtual NavigationPage OnCreatingNavigationPage(NavigationPage newPage)
         {
             //fixes status bar color
             //newPage.BarTextColor = Colors.White; //StatusBar text color for ios

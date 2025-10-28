@@ -65,9 +65,12 @@ public partial class FastShell : AMFlyoutPage, IAppShell, INavigation, IDisposab
 
         OnStarted();
 
-        if (startupRoute.Parts.Count > 0)
+        if (startupRoute.Parts.Count > 0 && !(startupRoute.Parts.Count==1 && startupRoute.Parts[0]==_rootRoute))
         {
-            MainThread.BeginInvokeOnMainThread(async () => { await GoToAsync(route, false); });
+            MainThread.BeginInvokeOnMainThread(async () =>
+            {
+                await GoToAsync(route, false);
+            });
         }
     }
 

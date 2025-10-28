@@ -20,7 +20,7 @@
 
   <PropertyGroup>
     <PackageReleaseNotes>Under construction</PackageReleaseNotes>
-    <Version>1.9.3.0-pre</Version>
+    <Version>1.9.4.0</Version>
     <Title>AppoMobi.Maui.Navigation</Title>
     <Description>Navigation helpers for .Net MAUI</Description>
     <PackageTags>maui navigation</PackageTags>
@@ -34,7 +34,7 @@
   </PropertyGroup>
 
 	<ItemGroup>
-    <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.22" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.70" />
     <PackageReference Include="AppoMobi.Specials" Version="9.0.3" />
 	</ItemGroup>
 
