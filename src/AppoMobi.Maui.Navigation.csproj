@@ -20,7 +20,7 @@
 
   <PropertyGroup>
     <PackageReleaseNotes>Under construction</PackageReleaseNotes>
-    <Version>1.9.4.0</Version>
+    <Version>1.9.5.0</Version>
     <Title>AppoMobi.Maui.Navigation</Title>
     <Description>Navigation helpers for .Net MAUI</Description>
     <PackageTags>maui navigation</PackageTags>

@@ -65,7 +65,7 @@ public partial class FastShell : AMFlyoutPage, IAppShell, INavigation, IDisposab
 
         OnStarted();
 
-        if (startupRoute.Parts.Count > 0 && !(startupRoute.Parts.Count==1 && startupRoute.Parts[0]==_rootRoute))
+        if (startupRoute.Parts.Count > 0 && !(startupRoute.Parts.Count == 1 && startupRoute.Parts[0] == _rootRoute))
         {
             MainThread.BeginInvokeOnMainThread(async () =>
             {
@@ -312,6 +312,11 @@ public partial class FastShell : AMFlyoutPage, IAppShell, INavigation, IDisposab
 
             return inStack.Page as Page;
         }
+        var native = NavigationRoot.NavigationStack.LastOrDefault();
+        if (native != null)
+        {
+            await NavigationRoot.PopAsync(animated);
+        }
 
         return null;
     }
@@ -446,6 +451,8 @@ public partial class FastShell : AMFlyoutPage, IAppShell, INavigation, IDisposab
     protected string _rootRoute;
     private readonly IServiceProvider _services;
 
+    protected NavigationPage Root;
+
     public static string BuildRoute(string host, IDictionary<string, object> arguments = null)
     {
         var ret = host;
@@ -461,6 +468,8 @@ public partial class FastShell : AMFlyoutPage, IAppShell, INavigation, IDisposab
         return ret;
     }
 
+
+
     public virtual void SetRoot(string host, bool replace, IDictionary<string, object> arguments = null)
     {
         var currentRoute = BuildRoute(host, arguments);
@@ -472,7 +481,11 @@ public partial class FastShell : AMFlyoutPage, IAppShell, INavigation, IDisposab
         {
             SetArguments(page, arguments);
             var navi = SetDetail(page);
-            NavigationRoot = navi.Navigation;
+
+            Root = navi;
+
+            if (navi != null)
+                NavigationRoot = navi.Navigation;
 
             _rootRoute = currentRoute;
         }
